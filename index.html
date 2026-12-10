@@ -63,7 +63,7 @@ h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance;word-break:auto-phrase}
 .side{position:relative}
 .side-l{height:640px;margin-top:24px}
 .side-r{padding-top:24px}
-.side-r .side{height:340px;margin-top:14px}
+.side-r .side{height:430px;margin-top:14px}
 .center{position:relative;z-index:3}
 @media(max-width:1099px){.mat{transform:none}.desk-in{display:flex;flex-direction:column}.center{order:-2}.side-r{order:-1;padding-top:0}.side,.side-l,.side-r .side{height:auto;margin-top:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 2px;padding-top:12px}}
 </style>
@@ -304,7 +304,7 @@ h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance;word-break:auto-phrase}
     <div>
       <h2>玉水（たまみず）</h2>
       <ul class="skills" aria-label="できること">
-        <li style="--c:#0E8A63">デザイン</li><li style="--c:#C45A00">ワールド制作</li><li style="--c:#FFC21A;--t:#161A33">動画編集</li><li style="--c:#0B6E4F">作曲</li><li style="--c:#F07A12;--t:#161A33">ゲームデザイン</li>
+        <li style="--c:#0E8A63">デザイン</li><li style="--c:#C45A00">ワールド制作</li><li style="--c:#FFC21A;--t:#161A33">動画編集</li><li style="--c:#0B6E4F">作曲</li><li style="--c:#E36D0C">ゲームデザイン</li>
       </ul>
     </div>
     <ul class="links">
@@ -389,6 +389,7 @@ const ITEMS=[
   {k:'cart',side:'L',x:'50%',y:'478px',r:-8,s:'小さな落語劇場',t:'小さな落語劇場',g:'VRChat ワールド',c:'#6BAF3A',roles:['ワールド制作','映像制作'],
    imgs:[['img/rakugo-1.jpg'],['img/rakugo-2.jpg'],['img/rakugo-3.jpg'],['img/rakugo-4.jpg']],
    links:[['ワールドページを見る','https://vrchat.com/home/world/wrld_1618a903-6a90-4715-9efc-ad7208218d4b/info',1]]},
+  {k:'tape',side:'R',x:'28%',y:'300px',r:9,s:'BGM 4',t:'BGM 4',g:'オリジナルBGM',c:'#8E5BE8',roles:['作曲'],links:[['BGMを聴く','https://www.youtube.com/watch?v=l3Qd5B2y-BQ',1]]},
   {k:'tape',side:'L',x:'4%',y:'470px',r:12,s:'BGM 3',t:'BGM 3',g:'オリジナルBGM',c:'#E83E8C',roles:['作曲'],links:[['BGMを聴く','https://www.youtube.com/watch?v=cA4PvT3sUJk',1]]}
 ];
 /* GitHub Pagesなど通常のサイトではYouTubeとXを埋め込み表示。claudeのプレビューでは外部埋め込みが使えないのでリンクに切り替え */
@@ -510,7 +511,7 @@ addEventListener('message',ev=>{
 });
 function playVideo(id,preview,noScroll){
   stopVideo();clearInterval(slideT);if(!preview)clearTimeout(previewT);const v=document.createElement('div');v.className='vid';
-  const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+(preview?'&mute=1&controls=0':'');v.dataset.id=id;v.dataset.preview=preview?'1':'';
+  const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+(preview?((soundOn&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))?'':'&mute=1&controls=0'):'');v.dataset.id=id;v.dataset.preview=preview?'1':'';
   f.addEventListener('load',()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*')}catch(e){}});f.title='動画プレーヤー';
   f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;v.appendChild(f);screen.appendChild(v);screen.classList.add('video');
   if(preview||noScroll)return;
